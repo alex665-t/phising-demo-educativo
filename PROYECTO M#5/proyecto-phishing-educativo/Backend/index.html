@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Control Center - Admin Panel</title>
+    <link rel="stylesheet" href="hacker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.ico" type="image/x-icon">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ADMIN</span>
+            </div>
+            <nav>
+                <a href="#" class="active" onclick="showSection('victims')">
+                    <i class="fas fa-users"></i> Víctimas
+                </a>
+                <a href="#" onclick="showSection('logs')">
+                    <i class="fas fa-terminal"></i> Logs
+                </a>
+            </nav>
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="dot online"></span> Sistema Online
+                </div>
+                <div class="status-item">
+                    <span class="dot active"></span> Captura Activa
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1><i class="fas fa-crosshairs"></i> PANEL DE CONTROL - CAPTURA DE DATOS</h1>
+                <div class="header-actions">
+                    <button class="refresh-btn" onclick="refreshVictims()">
+                        <i class="fas fa-sync-alt"></i> Refrescar
+                    </button>
+                    <span class="victim-count">Víctimas: <span id="victimCount">0</span></span>
+                </div>
+            </header>
+
+            <!-- Victims List Section -->
+            <section class="victims-section" id="victimsSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Lista de Víctimas Capturadas</h2>
+                </div>
+                
+                <div class="victims-list" id="victimsList">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Victim Detail Panel (se muestra al hacer click) -->
+            <section class="detail-panel" id="detailPanel" style="display: none;">
+                <div class="panel-header">
+                    <h2><i class="fas fa-user-secret"></i> Información de Víctima</h2>
+                    <button class="close-btn" onclick="closeDetail()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="victim-info">
+                    <!-- Perfil -->
+                    <div class="profile-section">
+                        <div class="profile-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-data">
+                            <div class="data-row">
+                                <label>ID:</label>
+                                <span id="victimId" class="highlight cyan"></span>
+                            </div>
+                            <div class="data-row">
+                                <label>Usuario:</label>
+                                <span id="victimUsername" class="highlight green"></span>
+                            </div>
+                            <div class="data-row">
+                                <label>Email:</label>
+                                <span id="victimEmail" class="highlight cyan"></span>
+                            </div>
+                            <div class="data-row">
+                                <label>Contraseña:</label>
+                                <span id="victimPassword" class="highlight red glow"></span>
+                            </div>
+                            <div class="data-row">
+                                <label>Fecha:</label>
+                                <span id="victimDate" class="highlight yellow"></span>
+                            </div>
+                            <div class="data-row">
+                                <label>IP:</label>
+                                <span id="victimIP" class="highlight green"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ubicación -->
+                    <div class="location-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                        <div class="map-container">
+                            <div id="mapDisplay" class="map-display">
+                                <div class="coordinates">
+                                    <span id="coordsLat"></span> | 
+                                    <span id="coordsLng"></span>
+                                </div>
+                                <div class="accuracy">
+                                    Precisión: <span id="coordsAccuracy"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            <!-- Logs Section -->
+            <section class="logs-section" id="logsSection" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-terminal"></i> Logs del Sistema</h2>
+                </div>
+                <div class="terminal-logs" id="terminalLogs">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="hacker.js"></script>
+</body>
+</html>
